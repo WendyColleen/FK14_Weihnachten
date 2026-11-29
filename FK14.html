@@ -217,10 +217,11 @@
   .stop-name{ font-weight:700; font-size: 14.5px; margin-bottom:1px; }
   .stop-status{ font-size: 11.5px; color: var(--ink-dim); }
 
-  /* ===================== MAP ===================== */
+   /* ===================== MAP ===================== */
   .map-container{ position:relative; background: var(--ground-2); display:none; }
   .map-container.active{ display:block; }
   #map{ width:100%; height:100%; background:#0A0A0A; }
+  .leaflet-tile-pane{ filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6); }
   .leaflet-tooltip{ background: var(--card); color: var(--ink); border: 1px solid var(--gold); }
   .leaflet-tooltip-top:before{ border-top-color: var(--gold); }
   .leaflet-control-attribution{ background: rgba(0,0,0,.6) !important; color: var(--ink-dim); }
@@ -508,6 +509,14 @@ Sobald ihr euer Foto gemacht habt, geht es zur nächsten Station weiter. Wir ver
         imageUrl: 'https://wendycolleen.github.io/FK14_Weihnachten/Images/Pino.png',
         placeholder: true
       },
+	   {
+        name: 'Alte Pinakothek: A king who wanted to make Munich famous',
+        lat: 48.148431287732095, lng: 11.56993258099134,
+        description: `XYZ`,
+        audioUrl: 'https://wendycolleen.github.io/FK14_Weihnachten/Audio/Pino.mp3',
+        imageUrl: 'https://wendycolleen.github.io/FK14_Weihnachten/Images/Pino.png',
+        placeholder: true
+      },
 	  {
         name: 'Alte Pinakothek: A king who wanted to make Munich famous',
         lat: 48.148431287732095, lng: 11.56993258099134,
@@ -649,9 +658,9 @@ function initMap(tour){
   const first = tour.route[0];
   map = L.map('map', { zoomControl: true }).setView([first.lat, first.lng], tour.route.length > 1 ? 14 : 16);
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19, subdomains: 'abcd',
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
   }).addTo(map);
 
   stopMarkers = [];
