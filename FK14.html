@@ -3,22 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>Darlene's trip to Munich</title>
+<title>FK14 Weihnachtsfeier 2026</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --ground: #F8F4EC;
-    --ground-2: #EFE8DB;
-    --card: #FFFDF9;
-    --card-border: #E3D8C4;
-    --ink: #2B2522;
-    --ink-dim: #6F645A;
-    --yellow-deep: #8A6A2B;
-    --shadow: 0 1px 2px rgba(43,37,34,.04), 0 8px 24px rgba(43,37,34,.06);
-    --shadow-lg: 0 8px 16px rgba(43,37,34,.06), 0 24px 48px rgba(43,37,34,.10);
+    /* FK14 logo palette: black ground, gold, cream snow, holly red & green */
+    --ground: #0A0A0A;
+    --ground-2: #17140E;
+    --card: #14110C;
+    --card-border: #3A3021;
+    --ink: #F4EAD5;          /* cream text */
+    --ink-dim: #B9A988;
+    --gold: #D4AF5F;
+    --gold-light: #EDD38E;
+    --red: #C4262E;
+    --green: #2E6B3C;
+    --on-accent: #1A1409;    /* dark text on gold buttons */
+    --yellow-deep: #D4AF5F;
+    --accent: var(--gold);
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    --shadow-lg: 0 8px 16px rgba(0,0,0,.45), 0 24px 48px rgba(0,0,0,.55);
   }
 
   *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
@@ -55,6 +62,7 @@
   }
   .disclaimer-content .disclaimer-logo{ display:block; height: 48px; width:auto; object-fit:contain; margin-bottom: 14px; }
   .disclaimer-content h2{
+    color: var(--gold);
     font-family:'Archivo Black', sans-serif;
     text-transform: uppercase;
     font-size: 1.4rem;
@@ -74,7 +82,7 @@
   }
   .disclaimer-btn{
     width:100%; padding: .9rem; border:none; border-radius: 10px;
-    background: var(--ink); color:#fff; font-size: .95rem; font-weight:700;
+    background: var(--gold); color: var(--on-accent); font-size: .95rem; font-weight:700;
     cursor:pointer; transition: opacity .2s;
   }
   .disclaimer-btn:hover{ opacity:.85; }
@@ -82,25 +90,20 @@
   /* ===================== HEADER ===================== */
   .header{
     position: sticky; top:0; z-index: 500;
-    background: var(--ground);
+    background: #000;
     border-bottom: 1px solid var(--card-border);
     padding: 14px 18px;
     display:flex; align-items:center; gap: 12px;
   }
-  .back-btn{
-    display:none; align-items:center; gap:6px;
-    background: var(--ground-2); border: 1px solid var(--card-border); color: var(--ink);
-    padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight:600;
-    cursor:pointer; flex:none;
-  }
-  .back-btn.visible{ display:flex; }
-  .back-btn svg{ width:14px; height:14px; }
   .header-logo{
     height: 120px; display:block;
   }
+  @media (max-width: 900px){
+    .header-logo{ height: 64px; }
+  }
   .header-titles{ flex:1; min-width:0; }
   .header-titles h1{
-    margin:0; font-size: 15px; font-weight:700; line-height:1.2;
+    color: var(--gold); margin:0; font-size: 15px; font-weight:700; line-height:1.2;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .header-titles .sub{
@@ -110,19 +113,29 @@
     .header-titles{ display:none !important; }
   }
 
+  /* ===================== TOUR INTRO ===================== */
+  .tour-intro{ margin-bottom: 18px; }
+  .tour-intro h2{
+    color: var(--gold);
+    font-family:'Archivo Black', sans-serif; font-size: 21px; text-transform:uppercase; margin: 4px 0 6px;
+  }
+  .tour-intro .tour-meta{ margin-bottom: 8px; }
+  .tour-intro .tour-description{ margin-bottom: 6px; }
+  .image-credit{ font-size: 10.5px; color: var(--ink-dim); margin: -10px 0 14px; }
+
   /* ===================== LAYOUT ===================== */
   .container{
     display:grid; grid-template-columns: 1fr;
   }
   .container.tour-active{
     grid-template-columns: 380px 1fr;
-    height: calc(100vh - 61px);
+    height: calc(100vh - var(--header-h, 61px));
   }
   @media (max-width: 900px){
     .container.tour-active{
       grid-template-columns: 1fr;
       grid-template-rows: 42vh 1fr;
-      height: calc(100vh - 61px);
+      height: calc(100vh - var(--header-h, 61px));
     }
     .container.tour-active .sidebar{
       height: 42vh;
@@ -144,11 +157,6 @@
     border-right: 1px solid var(--card-border);
   }
 
-  /* ===================== TOUR PICKER ===================== */
-  #toursView h2{
-    font-family:'Archivo Black', sans-serif; font-size: 24px; text-transform:uppercase; margin: 6px 0 4px;
-  }
-  #toursView .subtitle{ color: var(--ink-dim); font-size: 13.5px; margin: 0 0 20px; }
 
   .tour-card{
     background: var(--card);
@@ -176,23 +184,14 @@
   .tour-description{ font-size: 13.5px; color: var(--ink-dim); line-height:1.55; margin-bottom: 14px; }
   .start-btn{
     width:100%; padding: 11px; border:none; border-radius: 10px;
-    background: var(--accent, var(--ink)); color:#fff; font-weight:700; font-size: 13.5px;
+    background: var(--accent, var(--gold)); color: var(--on-accent); font-weight:700; font-size: 13.5px;
     cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;
     transition: opacity .2s;
   }
   .start-btn:hover{ opacity:.88; }
   .start-btn svg{ width:14px; height:14px; }
-  .tour-card.on-yellow .start-btn{ color: var(--ink); }
-  .stop-item.active.on-yellow .stop-number{ color: var(--ink); }
-  .play-btn-large.on-yellow{ color: var(--ink); }
 
   /* ===================== STOPS LIST ===================== */
-  #stopsView{ display:none; }
-  #stopsView.active{ display:block; }
-  #stopsView h2{
-    font-family:'Archivo Black', sans-serif; font-size: 21px; text-transform:uppercase; margin: 4px 0 4px;
-  }
-  #stopsView .subtitle{ color: var(--ink-dim); font-size: 13px; margin: 0 0 16px; }
 
   .stop-item{
     background: var(--card);
@@ -208,11 +207,12 @@
   .stop-item.visited{ background: var(--ground-2); }
   .stop-item.active{ border-color: var(--accent, var(--ink)); box-shadow: var(--shadow); }
   .stop-number{
-    background: var(--ink); color:#fff; width: 30px; height:30px; border-radius:50%;
+    background: var(--ground-2); color: var(--gold); border: 1px solid var(--gold); width: 30px; height:30px; border-radius:50%;
     display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; flex:none;
   }
-  .stop-item.visited .stop-number{ background: var(--accent, var(--ink)); opacity:.55; }
-  .stop-item.active .stop-number{ background: var(--accent, var(--ink)); }
+  .stop-item.visited .stop-number{ background: var(--green); color: var(--ink); border-color: var(--green); }
+  .stop-item.active .stop-number{ background: var(--gold); color: var(--on-accent); }
+  .stop-item.active{ border-color: var(--red); }
   .stop-info{ flex:1; min-width:0; }
   .stop-name{ font-weight:700; font-size: 14.5px; margin-bottom:1px; }
   .stop-status{ font-size: 11.5px; color: var(--ink-dim); }
@@ -220,53 +220,11 @@
   /* ===================== MAP ===================== */
   .map-container{ position:relative; background: var(--ground-2); display:none; }
   .map-container.active{ display:block; }
-  #map{ width:100%; height:100%; }
-  /* compact map for single-stop legs — leaves room for inline detail */
-  .container.tour-active.single-stop{
-    grid-template-columns: 1fr;
-    grid-template-rows: 30vh 1fr;
-    height: calc(100vh - 61px);
-  }
-  .container.tour-active.single-stop .sidebar{
-    border-right: none;
-    order: 2;
-  }
-  .container.tour-active.single-stop .map-container{
-    order: 1;
-    height: 30vh;
-  }
-  @media (min-width: 901px){
-    .container.tour-active.single-stop{
-      grid-template-columns: 1fr 420px;
-      grid-template-rows: 1fr;
-      height: calc(100vh - 61px);
-    }
-    .container.tour-active.single-stop .sidebar{
-      order: 2;
-      border-left: 1px solid var(--card-border);
-      border-right: none;
-      max-width: none;
-    }
-    .container.tour-active.single-stop .map-container{
-      order: 1;
-      height: 100%;
-    }
-  }
-
-  /* ===================== INLINE STOP DETAIL ===================== */
-  .inline-detail{ display:none; }
-  .inline-detail.active{ display:block; }
-  .inline-detail .stop-image-wrap{
-    width:100%; height: 170px; border-radius: 14px; margin-bottom: 14px; overflow:hidden; position:relative;
-  }
-  .inline-detail .stop-image-wrap svg{ width:100%; height:100%; display:block; }
-  .inline-detail .stop-image-wrap img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .inline-detail h2{
-    font-size: 19px; font-weight:800; margin: 0 0 4px;
-  }
-  .inline-detail .inline-distance{ font-size: 12px; color: var(--ink-dim); margin-bottom: 14px; }
-  .inline-detail .modal-description{ margin-top: 14px; }
-
+  #map{ width:100%; height:100%; background:#0A0A0A; }
+  .leaflet-tooltip{ background: var(--card); color: var(--ink); border: 1px solid var(--gold); }
+  .leaflet-tooltip-top:before{ border-top-color: var(--gold); }
+  .leaflet-control-attribution{ background: rgba(0,0,0,.6) !important; color: var(--ink-dim); }
+  .leaflet-control-attribution a{ color: var(--gold); }
   /* ===================== MODAL ===================== */
   .modal{
     display:none; position: fixed; inset:0; z-index: 2000;
@@ -284,7 +242,7 @@
     padding: 18px 20px 12px; border-bottom: 1px solid var(--card-border);
     display:flex; justify-content:space-between; align-items:flex-start; gap: 12px;
   }
-  .modal-title h2{ font-size: 19px; font-weight:800; margin:0 0 4px; }
+  .modal-title h2{ color: var(--gold); font-size: 19px; font-weight:800; margin:0 0 4px; }
   .modal-distance{ font-size: 12px; color: var(--ink-dim); }
   .modal-close{
     background: var(--ground-2); border:none; width:32px; height:32px; border-radius:50%;
@@ -309,7 +267,7 @@
     display:flex; align-items:center; justify-content:center; gap:6px;
     transition: all .2s;
   }
-  .nav-btn:hover{ background: var(--ink); color:#fff; border-color: var(--ink); }
+  .nav-btn:hover{ background: var(--gold); color: var(--on-accent); border-color: var(--gold); }
   .nav-btn svg{ width:14px; height:14px; }
   .nav-btn-single{ font-size: 13.5px; padding: 11px; }
 
@@ -318,13 +276,12 @@
   }
   .play-btn-large{
     width:100%; padding: 13px; border:none; border-radius: 10px;
-    background: var(--accent, var(--ink)); color:#fff; font-weight:700; font-size: 14px;
+    background: var(--accent, var(--gold)); color: var(--on-accent); font-weight:700; font-size: 14px;
     cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
     transition: opacity .2s;
   }
   .play-btn-large:hover{ opacity: .88; }
   .play-btn-large svg{ width:16px; height:16px; }
-  .play-btn-large.on-yellow{ color: var(--ink); }
   .audio-progress{ margin-top: 12px; display:none; }
   .audio-progress.active{ display:block; }
   .progress-bar{
@@ -380,67 +337,20 @@
 
 <!-- HEADER -->
 <div class="header">
-  <button class="back-btn" id="backBtn" onclick="backToTours()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-    Back
-  </button>
-  <img class="header-logo" id="headerLogo" alt="Darlene's trip to Munich, Germany" />
-  <div class="header-titles" id="headerTitles" style="display:none;">
+  <img class="header-logo" id="headerLogo" alt="FK14 Christmas Party 2026" />
+  <div class="header-titles" id="headerTitles">
     <h1 id="headerTourTitle"></h1>
-    <div class="sub">Darlene's trip to Munich, Germany 2026</div>
+    <div class="sub">Eine weihnachtliche Entdeckungstour mit der FK14</div>
   </div>
 </div>
 
 <!-- MAIN -->
-<div class="container" id="container">
+<div class="container tour-active" id="container">
   <div class="sidebar">
-    <div id="toursView">
-      <h2 class="display">Welcome to Munich Germany 2026</h2>
-      <p class="subtitle">Below you'll find your itinerary, and hopefully you will find destination information that speaks to your interests.</p>
-      <div id="toursList"></div>
-    </div>
-    <div id="stopsView">
-      <h2 id="tourTitleHeader"></h2>
-      <p class="subtitle" id="tourSubHeader">Tap a stop to learn more</p>
-<div id="stopsList"></div>
-      <div class="inline-detail" id="inlineDetail">
-        <div class="stop-image-wrap" id="inlineImageWrap"></div>
-        <h2 id="inlineStopTitle"></h2>
-        <div class="inline-distance" id="inlineStopDistance"></div>
-        <div class="navigation-buttons">
-          <button class="nav-btn nav-btn-single" onclick="openNavigation()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-7.58 7-12a7 7 0 10-14 0c0 4.42 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-            Open in Google Maps
-          </button>
-        </div>
-        <div class="audio-section">
-          <button class="play-btn-large" id="playBtnInline" onclick="toggleAudio()">
-            <span id="playIconInline">&#9654;</span>
-            <span id="playTextInline">Play audio guide</span>
-          </button>
-          <div class="audio-progress" id="audioProgressInline">
-            <div class="progress-bar" id="progressBarInline" onclick="seekAudio(event)">
-              <div class="progress-fill" id="progressFillInline"></div>
-            </div>
-            <div class="progress-time">
-              <span id="currentTimeInline">0:00</span>
-              <span id="totalTimeInline">0:00</span>
-            </div>
-          </div>
-          <div class="audio-note" id="audioNoteInline" style="display:none;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-            No audio file linked yet for this stop — add an audioUrl in the data.
-          </div>
-        </div>
-        <div class="modal-description" id="inlineStopDescription"></div>
-        <div class="placeholder-pill" id="placeholderPillInline" style="display:none;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h13l-3 4 3 4H5"/></svg>
-          Placeholder content — edit in the data once confirmed
-        </div>
-      </div>
-    </div>
+    <div class="tour-intro" id="tourIntro"></div>
+    <div id="stopsList"></div>
   </div>
-  <div class="map-container" id="mapContainer"><div id="map"></div></div>
+  <div class="map-container active" id="mapContainer"><div id="map"></div></div>
 </div>
 
 <!-- MODAL -->
@@ -455,6 +365,7 @@
     </div>
     <div class="modal-body">
       <div class="stop-image-wrap" id="modalImageWrap"></div>
+      <div class="image-credit" id="modalImageCredit" style="display:none;"></div>
       <div class="navigation-buttons">
         <button class="nav-btn nav-btn-single" onclick="openNavigation()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-7.58 7-12a7 7 0 10-14 0c0 4.42 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
@@ -491,11 +402,11 @@
 
 <audio id="audioPlayer"></audio>
 
-<footer>Darlene's trip to Munich 2026</footer>
+<footer>FK14 Christmas Party 2026</footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-document.getElementById('headerLogo').src = "https://wendycolleen.github.io/DarlenesTrip/Images/logo.png";
+document.getElementById('headerLogo').src = "https://wendycolleen.github.io/FK14_Weihnachten/Images/logo.png";
 
 /* ============================================================
    COLORS PER LEG
@@ -506,7 +417,8 @@ const LEG_COLORS = {
   green:  "#3F6652",
   yellow: "#A9843F",
   pink:   "#8E4E5A",
-  ink:    "#2B2522"
+  ink:    "#2B2522",
+  gold:   "#D4AF5F"
 };
 // text-safe variants for use as text-on-white (yellow needs darkening to pass contrast)
 const LEG_TEXT_COLORS = {
@@ -515,7 +427,8 @@ const LEG_TEXT_COLORS = {
   green:  "#00A852",
   yellow: "#7A6200",
   pink: "#FFC0CB",
-  ink:    "#1C1B1A"
+  ink:    "#1C1B1A",
+  gold:   "#D4AF5F"
 };
 
 /* ============================================================
@@ -540,11 +453,9 @@ function placeholderSVG(name, hex){
 /* ============================================================
    TOUR / LEG DATA
    ============================================================ */
-const TOURS = [
-    {
-    id: '1',
+const TOUR = {
     title: 'Neuhausen: direkt vor unserer Tür',
-    color: 'green',
+    color: 'gold',
     duration: '90 min',
     distance: '3 km',
     description: `Eine weihnachtliche Entdeckungstour mit der FK14`,
@@ -573,7 +484,7 @@ Heute erinnern nicht nur dieser Obelisk, sondern auch der Verlauf einiger Straß
 Gehen wir weiter zum Leonrodplatz, wo wir eine einflussreiche bayerische Adelsfamilie kennenlernen werden.`,
         audioUrl: 'https://wendycolleen.github.io/FK14_Weihnachten/Audio/OB.mp3',
         imageUrl: 'https://wendycolleen.github.io/FK14_Weihnachten/Images/OB.jpg',
-Photo: Gerhard Willhalm, Obelisk, CC BY-NC 4.0,
+        imageCredit: 'Foto: Gerhard Willhalm, Obelisk, CC BY-NC 4.0',
         placeholder: false
       },
  {
@@ -582,7 +493,7 @@ Photo: Gerhard Willhalm, Obelisk, CC BY-NC 4.0,
         description: `XYZ`,
         audioUrl: 'https://wendycolleen.github.io/FK14_Weihnachten/Audio/Pino.mp3',
         imageUrl: 'https://wendycolleen.github.io/FK14_Weihnachten/Images/Pino.png',
-        placeholder: false
+        placeholder: true
       },
  {
         name: 'Alte Pinakothek: A king who wanted to make Munich famous',
@@ -590,15 +501,10 @@ Photo: Gerhard Willhalm, Obelisk, CC BY-NC 4.0,
         description: `XYZ`,
         audioUrl: 'https://wendycolleen.github.io/FK14_Weihnachten/Audio/Pino.mp3',
         imageUrl: 'https://wendycolleen.github.io/FK14_Weihnachten/Images/Pino.png',
-        placeholder: false
+        placeholder: true
       },
-	  	  
-	  	  
     ]
-  },
-      ]
-  }
-];
+};
 
 /* ============================================================
    HELPERS
@@ -627,12 +533,11 @@ function iconArrow(){
    STATE
    ============================================================ */
 let map = null;
-let currentTour = null;
+const currentTour = TOUR;
 let stopMarkers = [];
 let routeLine = null;
 let audioPlayer = document.getElementById('audioPlayer');
 let currentStop = null;
-let currentAudioContext = 'modal'; // 'modal' or 'inline' — tells audio controls which DOM IDs to update
 let currentStopIndex = null;
 let visitedStops = new Set();
 let gpsWatchId = null;
@@ -642,108 +547,46 @@ let gpsWatchId = null;
    ============================================================ */
 function acceptDisclaimer(){
   document.getElementById('disclaimerModal').classList.add('hidden');
-  try{ localStorage.setItem('familienreise_disclaimer_seen', 'true'); }catch(e){}
+  try{ localStorage.setItem('fk14_disclaimer_seen', 'true'); }catch(e){}
 }
 window.addEventListener('load', () => {
   try{
-    if(localStorage.getItem('familienreise_disclaimer_seen') === 'true'){
+    if(localStorage.getItem('fk14_disclaimer_seen') === 'true'){
       document.getElementById('disclaimerModal').classList.add('hidden');
     }
   }catch(e){}
 });
 
 /* ============================================================
-   INIT
+   INIT — the opening page shows the intro, every stop and the map
    ============================================================ */
+function setHeaderHeight(){
+  const h = document.querySelector('.header').offsetHeight;
+  document.documentElement.style.setProperty('--header-h', h + 'px');
+  if(map) map.invalidateSize();
+}
 function initApp(){
-  loadTours();
+  document.getElementById('headerTourTitle').textContent = TOUR.title;
+  renderIntro(TOUR);
+  renderStopsList(TOUR);
   setupAudioEvents();
+  setHeaderHeight();
+  initMap(TOUR);
 }
 window.addEventListener('DOMContentLoaded', initApp);
+window.addEventListener('resize', setHeaderHeight);
+document.getElementById('headerLogo').addEventListener('load', setHeaderHeight);
 
-/* ============================================================
-   TOUR LIST (PICKER)
-   ============================================================ */
-function loadTours(){
-  const list = document.getElementById('toursList');
-  list.innerHTML = '';
-  TOURS.forEach(tour => {
-    const hex = LEG_COLORS[tour.color];
-    const textHex = LEG_TEXT_COLORS[tour.color];
-    const card = document.createElement('div');
-    card.className = 'tour-card' + (tour.color === 'yellow' ? ' on-yellow' : '');
-    card.style.setProperty('--accent', hex);
-    card.innerHTML = `
-      <div class="leg-eyebrow" style="color:${textHex}"><span class="legdot"></span></div>
-      <div class="tour-title">${tour.title}</div>
-      <div class="tour-meta">
-        <span>${iconClock()}${tour.duration}</span>
-        <span>${iconPin()}${tour.distance}</span>
-      </div>
-      <div class="tour-description">${tour.description}</div>
-      <button class="start-btn">Open ${tour.route.length>1 ? 'route' : 'details'}${iconArrow()}</button>
-    `;
-    card.querySelector('.start-btn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      startTour(tour);
-    });
-    card.addEventListener('click', () => startTour(tour));
-    list.appendChild(card);
-  });
-}
-
-/* ============================================================
-   START / EXIT TOUR
-   ============================================================ */
-function startTour(tour){
-  currentTour = tour;
-  visitedStops = new Set();
-  const isSingleStop = tour.route.length === 1;
-
-  document.getElementById('toursView').style.display = 'none';
-  document.getElementById('stopsView').classList.add('active');
-  document.getElementById('container').classList.add('tour-active');
-  document.getElementById('container').classList.toggle('single-stop', isSingleStop);
-  document.getElementById('mapContainer').classList.add('active');
-  document.getElementById('backBtn').classList.add('visible');
-  document.getElementById('headerTitles').style.display = 'block';
-  document.getElementById('headerTourTitle').textContent = tour.title;
-
-  document.getElementById('tourTitleHeader').textContent = tour.title;
-  document.getElementById('tourSubHeader').textContent = isSingleStop
-    ? ''
-    : 'Tap a stop to learn more';
-  document.getElementById('tourSubHeader').style.display = isSingleStop ? 'none' : 'block';
-
-  renderStopsList(tour);
-
-  document.getElementById('inlineDetail').classList.remove('active');
-  if(isSingleStop){
-    renderInlineDetail(tour.route[0], 0);
-  }
-
-  setTimeout(() => {
-    initMap(tour);
-  }, 50);
-}
-
-function backToTours(){
-  currentTour = null;
-  if(gpsWatchId !== null){
-    navigator.geolocation.clearWatch(gpsWatchId);
-    gpsWatchId = null;
-  }
-  document.getElementById('toursView').style.display = 'block';
-  document.getElementById('stopsView').classList.remove('active');
-  document.getElementById('container').classList.remove('tour-active');
-  document.getElementById('container').classList.remove('single-stop');
-  document.getElementById('mapContainer').classList.remove('active');
-  document.getElementById('backBtn').classList.remove('visible');
-  document.getElementById('headerTitles').style.display = 'none';
-  document.getElementById('inlineDetail').classList.remove('active');
-  closeModal();
-  stopAudio();
-  if(map){ map.remove(); map = null; }
+function renderIntro(tour){
+  document.getElementById('tourIntro').innerHTML = `
+    <h2>${tour.title}</h2>
+    <div class="tour-meta">
+      <span>${iconClock()}${tour.duration}</span>
+      <span>${iconPin()}${tour.distance}</span>
+    </div>
+    <div class="tour-description">${tour.description}</div>
+    <p class="subtitle" style="color:var(--ink-dim);font-size:13px;margin:0;">Tippt auf eine Station, um mehr zu erfahren.</p>
+  `;
 }
 
 /* ============================================================
@@ -752,7 +595,6 @@ function backToTours(){
 function renderStopsList(tour){
   const wrap = document.getElementById('stopsList');
   wrap.innerHTML = '';
-  if(tour.route.length === 1) return; // single stop: inline detail covers it, no list needed
 
   const hex = LEG_COLORS[tour.color];
   tour.route.forEach((stop, i) => {
@@ -784,9 +626,7 @@ function initMap(tour){
       setTimeout(() => initMap(tour), 200);
     } else {
       const mapEl = document.getElementById('map');
-      if(mapEl) mapEl.innerHTML = "<div style=\"display:flex;align-items:center;justify-content:center;height:100%;color:#6B6660;font-size:13px;text-align:center;padding:20px;\">Map couldn't load — check your internet connection.<br>Stop list and audio still work below.</div>";
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      document.querySelector('.sidebar').scrollTop = 0;
+      if(mapEl) mapEl.innerHTML = "<div style=\"display:flex;align-items:center;justify-content:center;height:100%;color:#B9A988;font-size:13px;text-align:center;padding:20px;\">Map couldn't load — check your internet connection.<br>Stop list and audio still work below.</div>";
     }
     return;
   }
@@ -796,9 +636,9 @@ function initMap(tour){
   const first = tour.route[0];
   map = L.map('map', { zoomControl: true }).setView([first.lat, first.lng], tour.route.length > 1 ? 14 : 16);
 
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; OpenStreetMap contributors'
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    maxZoom: 19, subdomains: 'abcd',
+    attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
   }).addTo(map);
 
   stopMarkers = [];
@@ -807,7 +647,7 @@ function initMap(tour){
   tour.route.forEach((stop, i) => {
     const icon = L.divIcon({
       className: 'stop-marker',
-      html: `<div style="background:${hex}; color:#fff; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-family:'Archivo Black',sans-serif; font-size:13px; border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.25);">${i+1}</div>`,
+      html: `<div style="background:${hex}; color:#1A1409; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-family:'Archivo Black',sans-serif; font-size:13px; border:3px solid #C4262E; box-shadow:0 2px 8px rgba(0,0,0,.6);">${i+1}</div>`,
       iconSize: [36,36]
     });
     const marker = L.marker([stop.lat, stop.lng], { icon }).addTo(map)
@@ -818,7 +658,7 @@ function initMap(tour){
 
   if(tour.route.length > 1){
     const coords = tour.route.map(s => [s.lat, s.lng]);
-    routeLine = L.polyline(coords, { color: hex, weight: 3, opacity: 0.55, dashArray: '6, 8' }).addTo(map);
+    routeLine = L.polyline(coords, { color: hex, weight: 3, opacity: 0.8, dashArray: '6, 8' }).addTo(map);
     map.fitBounds(routeLine.getBounds(), { padding: [40,40] });
   }
 
@@ -856,7 +696,6 @@ window.__placeholderFor = (name, hex) => placeholderSVG(name, hex);
 function showStopModal(stop, index){
   currentStop = stop;
   currentStopIndex = index;
-  currentAudioContext = 'modal';
   visitedStops.add(index);
 
   document.querySelectorAll('.stop-item').forEach(el => el.classList.remove('active'));
@@ -870,10 +709,13 @@ function showStopModal(stop, index){
   playBtn.classList.toggle('on-yellow', currentTour.color === 'yellow');
 
   document.getElementById('modalStopTitle').textContent = `${index+1}. ${stop.name}`;
-  document.getElementById('modalStopDistance').textContent = `${stop.lat.toFixed(5)}°N, ${stop.lng.toFixed(5)}°`;
+  document.getElementById('modalStopDistance').textContent = `${stop.lat.toFixed(5)}°N, ${stop.lng.toFixed(5)}°E`;
   document.getElementById('modalStopDescription').textContent = stop.description;
 
   renderStopImage('modalImageWrap', stop, hex);
+  const credit = document.getElementById('modalImageCredit');
+  credit.textContent = stop.imageCredit || '';
+  credit.style.display = stop.imageCredit ? 'block' : 'none';
 
   document.getElementById('placeholderPill').style.display = stop.placeholder ? 'inline-flex' : 'none';
 
@@ -892,34 +734,6 @@ function closeModal(){
   stopAudio();
 }
 
-function renderInlineDetail(stop, index){
-  currentStop = stop;
-  currentStopIndex = index;
-  currentAudioContext = 'inline';
-  visitedStops.add(index);
-
-  const hex = LEG_COLORS[currentTour.color];
-  document.documentElement.style.setProperty('--accent', hex);
-  const playBtn = document.getElementById('playBtnInline');
-  playBtn.classList.toggle('on-yellow', currentTour.color === 'yellow');
-
-  document.getElementById('inlineStopTitle').textContent = stop.name;
-  document.getElementById('inlineStopDistance').textContent = `${stop.lat.toFixed(5)}°N, ${stop.lng.toFixed(5)}°`;
-  document.getElementById('inlineStopDescription').textContent = stop.description;
-
-  renderStopImage('inlineImageWrap', stop, hex);
-
-  document.getElementById('placeholderPillInline').style.display = stop.placeholder ? 'inline-flex' : 'none';
-
-  stopAudio();
-  const hasAudio = stop.audioUrl && stop.audioUrl.trim();
-  document.getElementById('audioNoteInline').style.display = hasAudio ? 'none' : 'flex';
-  playBtn.style.opacity = hasAudio ? '1' : '.5';
-  playBtn.style.cursor = hasAudio ? 'pointer' : 'not-allowed';
-
-  document.getElementById('inlineDetail').classList.add('active');
-}
-
 /* ============================================================
    NAVIGATION — opens Google Maps walking directions to the stop.
    The maps.google.com link deep-links into the Google Maps app on
@@ -935,7 +749,7 @@ function openNavigation(){
    AUDIO CONTROLS
    ============================================================ */
 function audioIds(){
-  const suffix = currentAudioContext === 'inline' ? 'Inline' : 'Modal';
+  const suffix = 'Modal';
   return {
     playIcon: 'playIcon' + suffix,
     playText: 'playText' + suffix,
@@ -980,7 +794,9 @@ function toggleAudio(){
   const progress = document.getElementById(ids.audioProgress);
 
   if(audioPlayer.paused){
-    audioPlayer.src = currentStop.audioUrl;
+    // only load the file on first play, so "Resume" continues instead of restarting
+    const url = new URL(currentStop.audioUrl, location.href).href;
+    if(audioPlayer.src !== url) audioPlayer.src = url;
     audioPlayer.play().then(() => {
       if(icon) icon.innerHTML = '&#10074;&#10074;';
       if(text) text.textContent = 'Pause audio';
@@ -996,7 +812,8 @@ function toggleAudio(){
 }
 function stopAudio(){
   audioPlayer.pause();
-  audioPlayer.currentTime = 0;
+  audioPlayer.removeAttribute('src');
+  audioPlayer.load();
   ['Modal','Inline'].forEach(suffix => {
     const icon = document.getElementById('playIcon' + suffix);
     const text = document.getElementById('playText' + suffix);
@@ -1010,7 +827,8 @@ function seekAudio(e){
   if(!audioPlayer.duration) return;
   const ids = audioIds();
   const bar = document.getElementById(ids.progressBar);
-  const pct = e.offsetX / bar.offsetWidth;
+  const rect = bar.getBoundingClientRect();
+  const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
   audioPlayer.currentTime = audioPlayer.duration * pct;
 }
 </script>
