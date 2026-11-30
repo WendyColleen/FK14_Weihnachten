@@ -393,10 +393,6 @@
         </div>
       </div>
       <div class="modal-description" id="modalStopDescription"></div>
-      <div class="placeholder-pill" id="placeholderPill" style="display:none;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h13l-3 4 3 4H5"/></svg>
-        Placeholder content — edit in the data once confirmed
-      </div>
     </div>
   </div>
 </div>
@@ -751,8 +747,6 @@ function showStopModal(stop, index){
   const credit = document.getElementById('modalImageCredit');
   credit.textContent = stop.imageCredit || '';
   credit.style.display = stop.imageCredit ? 'block' : 'none';
-
-  document.getElementById('placeholderPill').style.display = stop.placeholder ? 'inline-flex' : 'none';
 
   stopAudio();
   const hasAudio = stop.audioUrl && stop.audioUrl.trim();
